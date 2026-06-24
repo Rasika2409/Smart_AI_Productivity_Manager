@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart AI Productivity Manager</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- HEADER -->
+
+        <header>
+
+            <div class="logo-section">
+
+                <h1>
+                    <i class="fa-solid fa-brain"></i> Smart AI Productivity Manager
+                </h1>
+
+                <p>
+                    Organize Tasks • Track Productivity • Stay Focused
+                </p>
+
+            </div>
+
+            <div class="header-buttons">
+
+                <button id="focusBtn">
+                    🎯 Focus Mode
+                </button>
+
+                <button id="themeToggle">
+                    🌙
+                </button>
+
+            </div>
+
+        </header>
+
+        <!-- GREETING -->
+
+        <section class="greeting-card">
+
+            <h2 id="greetingText"></h2>
+
+            <p>
+                Let's complete your goals today.
+            </p>
+
+        </section>
+
+        <!-- DASHBOARD -->
+
+        <section class="dashboard">
+
+            <div class="card">
+
+                <i class="fa-solid fa-list-check"></i>
+
+                <h2 id="totalTasks">0</h2>
+
+                <p>Total Tasks</p>
+
+            </div>
+
+            <div class="card">
+
+                <i class="fa-solid fa-circle-check"></i>
+
+                <h2 id="completedTasks">0</h2>
+
+                <p>Completed</p>
+
+            </div>
+
+            <div class="card">
+
+                <i class="fa-solid fa-clock"></i>
+
+                <h2 id="pendingTasks">0</h2>
+
+                <p>Pending</p>
+
+            </div>
+
+            <div class="card">
+
+                <i class="fa-solid fa-chart-line"></i>
+
+                <h2 id="productivityScore">0%</h2>
+
+                <p>Productivity Score</p>
+
+            </div>
+
+        </section>
+
+        <!-- DAILY GOAL -->
+
+        <section class="goal-section">
+
+            <div class="goal-card">
+
+                <h3>🎯 Daily Goal</h3>
+
+                <input type="number" id="dailyGoal" placeholder="Set Goal">
+
+                <button id="saveGoal">
+                    Save Goal
+                </button>
+
+                <p>
+
+                    Completed:
+
+                    <span id="goalProgress">
+                        0/0
+                    </span>
+
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- XP + LEVEL + STREAK -->
+
+        <section class="gamification">
+
+            <div class="xp-card">
+
+                <h3>⚡ XP Points</h3>
+
+                <h2 id="xpPoints">
+                    0 XP
+                </h2>
+
+            </div>
+
+            <div class="level-card">
+
+                <h3>🏆 Level</h3>
+
+                <h2 id="userLevel">
+                    Beginner
+                </h2>
+
+            </div>
+
+            <div class="streak-card">
+
+                <h3>🔥 Streak</h3>
+
+                <h2 id="streakCount">
+                    0 Days
+                </h2>
+
+            </div>
+
+        </section>
+
+        <!-- POMODORO TIMER -->
+
+        <section class="pomodoro">
+
+            <h2>
+                🍅 Pomodoro Timer
+            </h2>
+
+            <div id="timerDisplay">
+                25:00
+            </div>
+
+            <div class="timer-buttons">
+
+                <button id="startTimer">
+                    Start
+                </button>
+
+                <button id="pauseTimer">
+                    Pause
+                </button>
+
+                <button id="resetTimer">
+                    Reset
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- AI ASSISTANT -->
+
+        <section class="ai-section">
+
+            <div class="ai-card">
+
+                <h2>
+                    🤖 AI Productivity Assistant
+                </h2>
+
+                <textarea id="aiInput" placeholder="Type a task and get suggestions..."></textarea>
+
+                <button type="button" id="aiSuggestBtn">
+
+                    Get Suggestions
+
+                </button>
+
+                <div id="aiSuggestions">
+
+                    Suggestions appear here...
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ADD TASK -->
+
+        <section class="add-task">
+
+            <input type="text" id="taskInput" placeholder="Enter task">
+
+            <select id="category">
+
+                <option value="Study">
+                    📚 Study
+                </option>
+
+                <option value="Work">
+                    💼 Work
+                </option>
+
+                <option value="Health">
+                    🏃 Health
+                </option>
+
+                <option value="Personal">
+                    🏠 Personal
+                </option>
+
+            </select>
+
+            <select id="priority">
+
+                <option value="high">
+                    🔴 High
+                </option>
+
+                <option value="medium">
+                    🟡 Medium
+                </option>
+
+                <option value="low">
+                    🟢 Low
+                </option>
+
+            </select>
+
+            <input type="date" id="dueDate">
+
+            <button type="button" id="addTaskBtn">
+
+                Add Task
+
+            </button>
+
+        </section>
+
+        <!-- SEARCH -->
+
+        <section class="search-box">
+
+            <input type="text" id="search" placeholder="Search tasks...">
+
+        </section>
+
+        <!-- FILTERS -->
+
+        <section class="filters">
+
+            <button class="filter-btn active" data-filter="all">
+
+                All
+
+            </button>
+
+            <button class="filter-btn" data-filter="completed">
+
+                Completed
+
+            </button>
+
+            <button class="filter-btn" data-filter="pending">
+
+                Pending
+
+            </button>
+
+            <button class="filter-btn" data-filter="high">
+
+                High Priority
+
+            </button>
+
+        </section>
+
+        <!-- TASK LIST -->
+
+        <section class="task-section">
+
+            <ul id="taskList"></ul>
+
+        </section>
+
+        <!-- ANALYTICS -->
+
+        <section class="analytics-section">
+
+            <div class="chart-card">
+
+                <h2>
+                    📊 Task Analytics
+                </h2>
+
+                <canvas id="taskChart"></canvas>
+
+            </div>
+
+        </section>
+
+        <!-- ACHIEVEMENTS -->
+
+        <section class="achievements">
+
+            <h2>
+                🏅 Achievement Badges
+            </h2>
+
+            <div class="badge" id="badge1">🏅 First Task</div>
+            <div class="badge" id="badge2">🔥 7 Day Streak</div>
+            <div class="badge" id="badge3">⚡ 50 Tasks Completed</div>
+            <div class="badge" id="badge4">👑 Productivity King</div>
+        </section>
+
+        <!-- EXPORT -->
+
+        <section class="export-section">
+
+            <button id="exportPDF">
+
+                📄 Export PDF
+
+            </button>
+
+            <button id="exportExcel">
+
+                📊 Export Excel
+
+            </button>
+
+        </section>
+
+    </div>
+
+    <!-- Libraries -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
